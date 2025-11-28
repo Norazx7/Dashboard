@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Vendas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- BOTÃO THEME SWITCH -->
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>Dashboard</h2>
+        <ul>
+            <li onclick="mostrarTela('home')">📊 Visão Geral</li>
+            <li onclick="mostrarTela('produtos')">🛒 Produtos</li>
+            <li onclick="mostrarTela('clientes')">👤 Clientes</li>
+        </ul>
+    </aside>
+
+    <main class="content">
+
+        <!-- HOME -->
+        <section id="home" class="tela ativa">
+            <h1>Resumo de Vendas</h1>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total de Vendas</h3>
+                    <p id="totalVendas">R$ 0,00</p>
+                </div>
+                <div class="card">
+                    <h3>Clientes</h3>
+                    <p id="clientes">0</p>
+                </div>
+                <div class="card">
+                    <h3>Crescimento</h3>
+                    <p id="crescimento">0%</p>
+                </div>
+            </div>
+
+            <div class="charts">
+                <div class="chart-box">
+                    <h3>Vendas Mensais</h3>
+                    <canvas id="graficoVendas"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Produtos Mais Vendidos</h3>
+                    <canvas id="graficoProdutos"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUTOS -->
+        <section id="produtos" class="tela">
+            <h1>Produtos</h1>
+            <div id="listaProdutos" class="lista"></div>
+        </section>
+
+        <!-- CLIENTES -->
+        <section id="clientes" class="tela">
+            <h1>Clientes</h1>
+            <div id="listaClientes" class="lista"></div>
+        </section>
+    </main>
+
+    <!-- MODAL DETALHES -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">×</span>
+            <img id="modalImg">
+            <h2 id="modalNome"></h2>
+            <p id="modalPreco"></p>
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
